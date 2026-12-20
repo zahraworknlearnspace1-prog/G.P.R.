@@ -251,7 +251,7 @@ if uploaded:
         except Exception as e:
             st.error(f'PDF gagal dibaca: {e}')
             st.session_state.pop('processed_upload_signature', None)
-st.caption('PDF akan langsung dibaca setelah diunggah. Aplikasi ini hanya memproses Dashboard; fitur BOM dan penggunaan bahan tidak disertakan.')
+st.caption('PDF akan langsung dibaca setelah diunggah.')
 report=st.session_state.report
 
 if report:
@@ -265,7 +265,7 @@ if report:
     info[2].write('**Jumlah halaman**'); info[2].write(str(report['pages']))
 
     st.markdown('---')
-    st.markdown('## Report Closing + Review Operasional')
+    st.markdown('## REPORT CLOSING')
     st.caption('Format laporan ringkas mengikuti referensi Anda. Outlet, tanggal, sales, porsi mie, dan TC dibaca otomatis.')
     channels=report.get('channel_qty',{})
     di=float(channels.get('DINE IN',0)); ta=float(channels.get('TAKE AWAY',0)); total=di+ta
@@ -278,7 +278,7 @@ if report:
         f"RASIO DINE IN / TAKE AWAY\nDINE IN      : {di_pct:.1f}%\nTAKE AWAY    : {ta_pct:.1f}%\n\n"
         f"LAPORAN KEUANGAN - PAYMENT RECAP\n"
         + (''.join(f'{method:<22}: {money(amount)}\n' for method, amount in report.get('payments', {}).items()) or 'Belum ada data pembayaran\n')
-        + f"TOTAL PAYMENT          : {money(sum(report.get('payments', {}).values()))}\n\n"
+        + f"TOTAL PAYMENT         : {money(sum(report.get('payments', {}).values()))}\n\n"
         f"REVIEW OPERASIONAL\n"
         f"1.\n2.\n3."
     )
@@ -319,7 +319,7 @@ if report:
             package_rows = package_breakdown_rows(sold)
             if package_rows:
                 st.dataframe(pd.DataFrame(package_rows), use_container_width=True, hide_index=True)
-                st.caption('Isi paket dihitung dari jumlah paket terjual dikalikan komponen per paket. Ini hanya rincian menu penyusun, bukan perhitungan Usage Bahan atau BOM.')
+                st.caption('Isi paket dihitung dari jumlah paket terjual dikalikan komponen per paket.')
             else:
                 st.info('Tidak ada penjualan Paket Fest atau Gacoan Combat pada PDF ini.')
 else:
