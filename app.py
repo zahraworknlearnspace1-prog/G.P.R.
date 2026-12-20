@@ -6,7 +6,7 @@ from pathlib import Path
 from promix_parser import extract_pdf, fmt_int, packaging_breakdown
 from streamlit_autorefresh import st_autorefresh
 
-st.set_page_config(page_title='PROMIX PDF READER', page_icon='🍜', layout='wide', initial_sidebar_state='expanded')
+st.set_page_config(page_title='GACOAN PROMIX READER', page_icon='🍜', layout='wide', initial_sidebar_state='expanded')
 
 # Theme-aware colors: rely on Streamlit's active theme variables instead of forcing
 # dark text on a light background (or vice versa).
@@ -225,11 +225,11 @@ def render_category(category, rows, idx):
     else: st.info('Belum ada produk pada kategori ini.')
 
 with st.sidebar:
-    st.markdown('<div style="text-align:center;padding:18px 0 24px"><div style="font-size:36px">🍜</div><div style="font-size:21px;font-weight:800">PROMIX</div><div style="font-size:10px;letter-spacing:2px;color:#f3dce4">PDF READER</div></div>',unsafe_allow_html=True)
+    st.markdown('<div style="text-align:center;padding:18px 0 24px"><div style="font-size:36px">🍜</div><div style="font-size:21px;font-weight:800">GACOAN PROMIX READER</div><div style="font-size:10px;letter-spacing:2px;color:#f3dce4">---------------------</div></div>',unsafe_allow_html=True)
     st.markdown('PROMIX')
     if st.button('Dashboard',use_container_width=True,key='go_dashboard'):
         st.session_state.active_section='dashboard'
-    st.markdown('<div style="position:fixed;bottom:14px;left:16px;color:#f7e8ed;font-size:10px;font-weight:600;letter-spacing:.02em">Depeloved By Fatimah</div>',unsafe_allow_html=True)
+    st.markdown('<div style="position:fixed;bottom:14px;left:16px;color:#f7e8ed;font-size:10px;font-weight:600;letter-spacing:.02em">Developed By Fatimah</div>',unsafe_allow_html=True)
 
 report=st.session_state.report
 hero('Dashboard','Ringkasan laporan operasional dari file PROMIX yang Anda unggah.')
@@ -325,4 +325,4 @@ if report:
 else:
     st.info('Belum ada laporan. Unggah PDF PROMIX di atas untuk menampilkan seluruh ringkasan dan rekap dalam satu halaman panjang.')
 
-st.markdown('<div class="footer-note">PROMIX PDF READER · Depeloved By Fatimah</div>',unsafe_allow_html=True)
+st.markdown('<div class="footer-note">PROMIX PDF READER · Developed By Fatimah</div>',unsafe_allow_html=True)
