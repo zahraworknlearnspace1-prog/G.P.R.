@@ -62,7 +62,7 @@ visitor_count = active_visitors()
 # Category and product order follows the user's reference screenshot.
 CATEGORIES = {
  'MIE': [('Mie Suit',['MIE SUIT']), *[(f'Mie Gacoan Level {n}',[f'MIE GACOAN LEVEL {n}',f'MIE GACOAN LV{n}']) for n in (0,1,2,3,4,6,8)], *[(f'Mie Hompimpa Level {n}',[f'MIE HOMPIMPA LEVEL {n}',f'MIE HOMPIMPA LV{n}']) for n in (1,2,3,4,6,8)]],
- 'DIMSUM': [(x,[x.upper()]) for x in ['Udang Keju','Udang Keju Frozen','Udang Rambutan','Siomay','Lumpia Udang','Pangsit Goreng']],
+ 'DIMSUM': [(x,[x.upper()]) for x in ['Udang Keju','Udang Keju Frozen','Udang Rambutan','Udang Keju Frozen','Siomay','Lumpia Udang','Pangsit Goreng']],
  'BEVERAGES': [('Air Mineral',['AIR MINERAL'])],
  'BEVERAGES NESTLE': [('Lemon Tea Hot',['LEMON TEA HOT']),('Lemon Tea Ice',['LEMON TEA ICE','LEMON TEA - ICED']),('Orange Hot',['ORANGE HOT']),('Orange Ice',['ORANGE ICE']),('Tea Tarik Hot',['TEH TARIK HOT','TEA TARIK HOT']),('Tea Tarik Ice',['TEH TARIK ICE','TEA TARIK ICE']),('Milo Hot',['MILO HOT']),('Milo Ice',['MILO ICE'])],
  'ES BUAH': [('Es Gobak Sodor',['ES GOBAK SODOR']),('Es Teklek',['ES TEKLEK']),('Es Petak Umpet',['ES PETAK UMPET']),('Es Sluku Bathok',['ES SLUKU BATHOK']),('Tea Hot',['TEA HOT']),('Tea Ice',['TEA ICE']),('Thai Tea Ori',['THAI TEA ICE','THAI TEA ORI']),('Green Thai Tea',['THAI GREEN TEA ICE','GREEN THAI TEA'])],
